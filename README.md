@@ -24,55 +24,22 @@ O projeto foi estruturado com separação de responsabilidades, simulando uma ap
 ```text
 GestaoOS.WinForms
 |
-|-- Entities
-|   |-- Cliente.cs
-|   |-- Servico.cs
-|   |-- OrdemServico.cs
-|   |-- OrdemServicoItem.cs
-|   |-- HistoricoStatusOS.cs
-|   |-- Auditoria.cs
-|   |-- RelatorioOrdemServicoDto.cs
+|-- ScriptSql
+|   |-- script_banco_gestao_os_completo.sql
 |
-|-- Infra
-|   |-- DbConnectionFactory.cs
-|   |-- AppLogger.cs
-|   |-- DatabaseExceptionHandler.cs
+|-- GestaoOS.WinForms
+|   |
+|   |-- Entities
+|   |-- Infra
+|   |-- Repositories
+|   |-- Services
+|   |-- Reports
+|   |-- UI
+|   |-- Utils
+|   |-- Exceptions
 |
-|-- Repositories
-|   |-- ClienteRepository.cs
-|   |-- ServicoRepository.cs
-|   |-- OrdemServicoRepository.cs
-|   |-- AuditoriaRepository.cs
-|   |-- RelatorioRepository.cs
-|
-|-- Services
-|   |-- ClienteService.cs
-|   |-- ServicoService.cs
-|   |-- OrdemServicoService.cs
-|   |-- RelatorioService.cs
-|
-|-- Reports
-|   |-- RelatorioOrdensServico.rdlc
-|
-|-- UI
-|   |-- FrmPrincipal.cs
-|   |-- FrmClientes.cs
-|   |-- FrmClienteEditar.cs
-|   |-- FrmServicos.cs
-|   |-- FrmServicoEditar.cs
-|   |-- FrmOrdensServico.cs
-|   |-- FrmOrdemServicoEditar.cs
-|   |-- FrmRelatorioOrdensServico.cs
-|   |-- Styles
-|       |-- AppStyle.cs
-|
-|-- Utils
-|   |-- ValidationUtils.cs
-|   |-- FileUtils.cs
-|
-|-- Exceptions
-|   |-- RegraNegocioException.cs
-```
+|-- README.md
+|-- GestaoOS.WinForms.sln
 
 ## 3. Arquitetura adotada
 
@@ -382,13 +349,20 @@ Esse ajuste não altera o código da aplicação.
 
 ## 12. Como rodar o projeto
 
-1. Criar o banco PostgreSQL.
-2. Executar o script SQL completo entregue junto ao projeto.
-3. Conferir a string de conexão no App.config.
-4. Restaurar os pacotes NuGet.
-5. Instalar a extensão RDLC se for editar o relatório.
-6. Compilar a solução.
-7. Executar o projeto WinForms.
+1. Criar um banco PostgreSQL vazio com o nome desejado, por exemplo:
+
+```sql
+CREATE DATABASE gestao_os;
+```
+
+2. Executar o script SQL completo entregue junto ao projeto localizzado na pasta:
+ScriptSql/script_banco_gestao_os_completo.sql
+
+4. Conferir a string de conexão no App.config.
+5. Restaurar os pacotes NuGet.
+6. Instalar a extensão RDLC se for editar o relatório.
+7. Compilar a solução.
+8. Executar o projeto WinForms.
 
 ## 13. String de conexão exemplo
 
